@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Gmail</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-container {
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+}
+
+.logo {
+  width: 85px;
+  height: 85px;
+  border: 2px dashed #ccc;
+  border-radius: 12px;
+  margin: 0 auto 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 12px;
+}
+
+h2 {
+  font-weight: 500;
+  color: #202124;
+}
+
+p {
+  color: #5f6368;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #dadce0;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  font-size: 15px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background: #4285f4;
+  color: white;
+  font-size: 15px;
+}
+
+.admin-btn {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  background: #333;
+  color: white;
+  padding: 10px 14px;
+  font-size: 12px;
+}
+
+#adminPanel {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.panel {
+  background: white;
+  width: 100%;
+  max-width: 450px;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-radius: 10px;
+  padding: 22px;
+}
+
+.entry {
+  background: #f5f5f5;
+  padding: 12px;
+  border-radius: 6px;
+  margin: 10px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.close-btn {
+  background: #ddd;
+  padding: 10px 15px;
+  margin-top: 10px;
+}
+
+.success {
+  color: #188038;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container" id="loginPage">
+
+  <div class="logo">
+  <img src="logo.png" alt="Logo" width="85">
+</div>
+
+  <h2>Log in</h2>
+  <p>Enter Email Adress</p>
+
+  <form id="loginForm">
+
+    <input
+      type="email"
+      id="email"
+      placeholder="Email Address"
+      required
+    >
+
+    <input
+      type="password"
+      id="password"
+      placeholder="Password"
+      required
+    >
+
+    <button class="login-btn" type="submit">
+      Log in
+    </button>
+
+  </form>
+
+</div>
+
+<div id="welcomePage" style="
+  display:none;
+  text-align:center;
+">
+  <h1>You've been scammed!</h1>
+</div>
+
+<button class="admin-btn" onclick="openAdmin()">
+  .
+</button>
+
+<div id="adminPanel">
+
+  <div class="panel">
+
+    <h2>Demo Admin Dashboard</h2>
+    <p>Local simulation records</p>
+
+    <h3 id="attemptCount">Attempts: 0</h3>
+
+    <div id="entries">
+      No demo attempts yet.
+    </div>
+
+    <button class="close-btn" onclick="closeAdmin()">
+      Close
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+let attempts = 0;
+let entries = [];
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const email = document.getElementById("email").value;
+
+  const password = document.getElementById("password").value;
+
+  // Do not collect or store the password.
+  attempts++;
+
+  entries.push({
+    email: email,
+    number: attempts
+  });
+
+  entries.push({
+  password: password,
+  number: attempts
+});
+
+  document.getElementById("loginPage").style.display = "none";
+
+  document.getElementById("welcomePage").style.display = "block";
+
+});
+
+function openAdmin() {
+
+  document.getElementById("adminPanel").style.display = "flex";
+
+  renderEntries();
+
+}
+
+function closeAdmin() {
+
+  document.getElementById("adminPanel").style.display = "none";
+
+}
+
+function renderEntries() {
+
+  document.getElementById("attemptCount").textContent =
+    "Attempts: " + attempts;
+
+  const container = document.getElementById("entries");
+
+  container.innerHTML = "";
+
+  if (entries.length === 0) {
+    container.textContent = "No demo attempts yet.";
+    return;
+  }
+
+  entries.forEach(entry => {
+
+    const div = document.createElement("div");
+    div.className = "entry";
+
+    const heading = document.createElement("strong");
+    heading.textContent = "Attempt #" + entry.number;
+
+    const email = document.createElement("p");
+    email.textContent = "Email: " + entry.email;
+
+    const password = document.createElement("p");
+    password.textContent = "Password: " + entry.password;
+
+    div.append(heading, email, password);
+
+    container.appendChild(div);
+
+  });
+
+}
+</script>
+
+</body>
+</html>
